@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHDigital | Sistema Completo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 1400px; margin: 0 auto; background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+        .header { background: linear-gradient(135deg, #1a237e 0%, #283593 100%); color: white; padding: 25px 35px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .logo-icon { font-size: 42px; background: white; width: 60px; height: 60px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #1a237e; margin-right: 15px; }
+        .brand-text h1 { font-size: 28px; }
+        .connection-status { background: rgba(255,255,255,0.2); padding: 8px 16px; border-radius: 20px; font-size: 13px; display: flex; align-items: center; gap: 8px; }
+        .tabs { display: flex; background: #f1f5f9; border-bottom: 2px solid #e2e8f0; overflow-x: auto; }
+        .tab-btn { flex: 1; padding: 15px 20px; background: none; border: none; font-size: 16px; font-weight: 600; cursor: pointer; color: #64748b; transition: all 0.3s; white-space: nowrap; min-width: 120px; }
+        .tab-btn.active { background: white; color: #2962ff; border-bottom: 3px solid #2962ff; }
+        .tab-content { display: none; padding: 30px; }
+        .tab-content.active { display: block; }
+        .clock-card { background: linear-gradient(135deg, #1e293b 0%, #334155 100%); color: white; padding: 30px; border-radius: 12px; text-align: center; margin-bottom: 30px; }
+        .time { font-size: 56px; font-weight: bold; font-family: monospace; }
+        .dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .dashboard-card { background: white; border: 2px solid #e2e8f0; border-radius: 12px; padding: 20px; text-align: center; transition: all 0.3s; }
+        .dashboard-card .value { font-size: 28px; font-weight: bold; color: #1a237e; margin: 10px 0; }
+        .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 25px; margin-bottom: 30px; }
+        .card { background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 25px; }
+        .card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 2px solid #f1f5f9; }
+        .card-header i { font-size: 24px; color: #2962ff; }
+        .card-header h3 { font-size: 18px; color: #1e293b; }
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 500; color: #334155; font-size: 14px; }
+        .form-group label i { margin-right: 8px; }
+        .form-control { width: 100%; padding: 12px 16px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 14px; }
+        .form-control:focus { outline: none; border-color: #2962ff; }
+        .btn { padding: 12px 20px; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.3s; margin-top: 10px; }
+        .btn-block { width: 100%; }
+        .btn-primary { background: #2962ff; color: white; }
+        .btn-primary:hover { background: #1e4bd8; }
+        .btn-success { background: #00c853; color: white; }
+        .btn-success:hover { background: #00b548; }
+        .btn-danger { background: #ff1744; color: white; }
+        .btn-danger:hover { background: #d50000; }
+        .btn-info { background: #17a2b8; color: white; }
+        .btn-warning { background: #ffc107; color: #000; }
+        .btn-outline { background: transparent; border: 2px solid #2962ff; color: #2962ff; }
+        .btn-outline-danger { background: transparent; border: 2px solid #ff1744; color: #ff1744; }
+        .btn-pequeno { padding: 5px 10px; width: auto; margin: 0; font-size: 12px; }
+        .button-group { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+        .button-group .btn { flex: 1; margin-top: 0; }
+        .table-section { background: white; border-radius: 12px; border: 1px solid #e2e8f0; overflow: hidden; margin-top: 20px; }
+        .table-header { background: #f8fafc; padding: 20px 25px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #e2e8f0; flex-wrap: wrap; gap: 15px; }
+        .records-count { background: #2962ff; color: white; padding: 4px 12px; border-radius: 12px; font-size: 13px; margin-left: 10px; }
+        .table-wrapper { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; }
+        thead { background: #1e293b; color: white; }
+        thead th { padding: 14px 16px; text-align: left; font-size: 13px; }
+        tbody td { padding: 14px 16px; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
+        tbody tr:hover { background: #f8fafc; }
+        .badge { padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: 600; display: inline-block; }
+        .badge-success { background: #d4edda; color: #155724; }
+        .badge-warning { background: #fff3cd; color: #856404; }
+        .badge-info { background: #d1ecf1; color: #0c5460; }
+        .badge-danger { background: #f8d7da; color: #721c24; }
+        .empty-state { text-align: center; padding: 50px; color: #94a3b8; }
+        .empty-state i { font-size: 48px; margin-bottom: 15px; }
+        .dias-selecao { display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 15px; }
+        .dia-item { flex: 1; min-width: 120px; background: #f8fafc; padding: 10px; border-radius: 8px; }
+        .dia-item select, .dia-item input { width: 100%; margin-top: 5px; }
+        .apostila-item { display: flex; align-items: center; justify-content: space-between; padding: 10px; border-bottom: 1px solid #e2e8f0; }
+        .apostila-checkbox { margin-right: 10px; transform: scale(1.2); }
+        .historico-item { background: #f8fafc; border-left: 4px solid #2962ff; padding: 12px; margin-bottom: 10px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .financeiro-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 25px; }
+        .caixa-card { background: white; border: 2px solid #e2e8f0; border-radius: 12px; padding: 20px; }
+        .caixa-card.pix { border-left: 4px solid #00c853; }
+        .caixa-card.dinheiro { border-left: 4px solid #ffc107; }
+        .lock-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 400px; text-align: center; }
+        .lock-screen .lock-icon-large { font-size: 80px; color: #ffc107; margin-bottom: 20px; }
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000; justify-content: center; align-items: center; }
+        .modal-overlay.active { display: flex; }
+        .modal { background: white; border-radius: 12px; padding: 30px; width: 90%; max-width: 750px; max-height: 90vh; overflow-y: auto; }
+        .modal-header { text-align: center; margin-bottom: 25px; }
+        .modal-buttons { display: flex; gap: 10px; margin-top: 20px; }
+        .toast { position: fixed; top: 20px; right: 20px; padding: 15px 25px; border-radius: 8px; color: white; z-index: 1001; animation: slideIn 0.3s ease; }
+        .toast-success { background: #00c853; }
+        .toast-error { background: #ff1744; }
+        .toast-warning { background: #ffd600; color: #000; }
+        @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        .filtro-dia { background: #f1f5f9; padding: 15px; border-radius: 8px; margin-bottom: 15px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+        .saldo-destaque { font-size: 32px; font-weight: bold; color: #1a237e; }
+        @media (max-width: 768px) { .cards-grid { grid-template-columns: 1fr; } .time { font-size: 36px; } }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div>
+            <div class="logo-icon"><i class="fas fa-cloud"></i></div>
+            <div class="brand-text"><h1>PHDigital</h1><span>Sistema Cloud com Firebase</span></div>
+        </div>
+        <div class="connection-status" id="connectionStatus">🟢 Conectado</div>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="ponto"><i class="fas fa-clock"></i> Ponto</button>
+        <button class="tab-btn" data-tab="alunos"><i class="fas fa-graduation-cap"></i> Alunos</button>
+        <button class="tab-btn" data-tab="financeiro"><i class="fas fa-dollar-sign"></i> Financeiro</button>
+    </div>
+
+    <!-- TAB PONTO -->
+    <div id="tab-ponto" class="tab-content active">
+        <div class="clock-card"><div class="time" id="horaAtual">--:--:--</div><div class="date" id="dataAtual"></div></div>
+        <div class="dashboard-grid">
+            <div class="dashboard-card"><i class="fas fa-users"></i><div class="value" id="totalRegistros">0</div><div class="label">Registros</div></div>
+            <div class="dashboard-card"><i class="fas fa-user-check"></i><div class="value" id="totalFuncionarios">0</div><div class="label">Funcionários</div></div>
+            <div class="dashboard-card"><i class="fas fa-building"></i><div class="value" id="totalDepartamentos">0</div><div class="label">Departamentos</div></div>
+        </div>
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-header"><i class="fas fa-user-clock"></i><h3>Registrar Ponto</h3></div>
+                <div class="form-group"><label>Nome</label><input type="text" id="nome" class="form-control" placeholder="Nome completo"></div>
+                <div class="form-group"><label>Departamento</label><select id="departamento" class="form-control"><option value="">Selecione</option><option>Administrativo</option><option>Comercial</option><option>TI</option><option>RH</option><option>Financeiro</option></select></div>
+                <div class="form-group"><label>Período</label><select id="periodo" class="form-control"><option value="">Selecione</option><option>Manhã</option><option>Tarde</option><option>Noite</option></select></div>
+                <div class="form-group"><label>Tipo</label><select id="tipo" class="form-control"><option value="Entrada">Entrada</option><option value="Saída">Saída</option></select></div>
+                <button class="btn btn-primary btn-block" id="btnRegistrar"><i class="fas fa-check-circle"></i> Registrar</button>
+            </div>
+            <div class="card">
+                <div class="card-header"><i class="fas fa-filter"></i><h3>Filtros</h3></div>
+                <div class="form-group"><label>Departamento</label><select id="filtroDepartamento" class="form-control"><option value="todos">Todos</option><option>Administrativo</option><option>Comercial</option><option>TI</option><option>RH</option><option>Financeiro</option></select></div>
+                <div class="form-group"><label>Período</label><select id="filtroPeriodo" class="form-control"><option value="todos">Todos</option><option>Manhã</option><option>Tarde</option><option>Noite</option></select></div>
+                <button class="btn btn-danger btn-block" id="btnLimparGeral"><i class="fas fa-trash-alt"></i> Limpar Registros</button>
+                <small>Senha: admin123</small>
+            </div>
+        </div>
+        <div class="table-section">
+            <div class="table-header"><h3>Registros <span class="records-count" id="contadorRegistros">0</span></h3></div>
+            <div class="table-wrapper"><table><thead>几<th>Funcionário</th><th>Depto</th><th>Período</th><th>Tipo</th><th>Data</th><th>Hora</th> </thead><tbody id="tabelaRegistros"></tbody></table></div>
+        </div>
+    </div>
+
+    <!-- TAB ALUNOS -->
+    <div id="tab-alunos" class="tab-content">
+        <div class="dashboard-grid">
+            <div class="dashboard-card"><i class="fas fa-users"></i><div class="value" id="totalAlunos">0</div><div class="label">Alunos</div></div>
+            <div class="dashboard-card"><i class="fas fa-user-graduate"></i><div class="value" id="alunosAtivos">0</div><div class="label">Ativos</div></div>
+            <div class="dashboard-card"><i class="fas fa-chalkboard-user"></i><div class="value" id="alunosCursos">0</div><div class="label">Cursos</div></div>
+            <div class="dashboard-card"><i class="fas fa-calendar-check"></i><div class="value" id="alunosHoje">0</div><div class="label">Aulas Hoje</div></div>
+        </div>
+        
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-header"><i class="fas fa-user-plus"></i><h3>Cadastrar Aluno</h3></div>
+                <div class="form-group"><label>Nome Completo</label><input type="text" id="alunoNome" class="form-control" placeholder="Nome completo"></div>
+                <div class="form-group"><label>CPF</label><input type="text" id="alunoCpf" class="form-control" placeholder="000.000.000-00"></div>
+                <div class="form-group"><label>Telefone / WhatsApp</label><input type="text" id="alunoTelefone" class="form-control" placeholder="(00) 00000-0000"></div>
+                <div class="form-group"><label>E-mail</label><input type="email" id="alunoEmail" class="form-control" placeholder="email@exemplo.com"></div>
+                <div class="form-group"><label>Curso</label><select id="alunoCurso" class="form-control"><option value="">Selecione</option><option>Informática Básica</option><option>Informática Avançada</option><option>Manutenção</option><option>Web</option><option>Design</option></select></div>
+                <div class="form-group"><label>Status</label><select id="alunoStatus" class="form-control"><option value="Ativo">Ativo</option><option value="Trancado">Trancado</option><option value="Concluído">Concluído</option></select></div>
+                <button class="btn btn-primary btn-block" id="btnCadastrarAluno"><i class="fas fa-save"></i> Cadastrar</button>
+            </div>
+            
+            <div class="card">
+                <div class="card-header"><i class="fas fa-calendar-week"></i><h3>Dias e Horários (2 dias da semana)</h3></div>
+                <div class="dias-selecao" id="diasContainer">
+                    <div class="dia-item">
+                        <label>1º Dia</label>
+                        <select id="dia1" class="form-control">
+                            <option value="">Selecione</option>
+                            <option value="Segunda">Segunda-feira</option>
+                            <option value="Terça">Terça-feira</option>
+                            <option value="Quarta">Quarta-feira</option>
+                            <option value="Quinta">Quinta-feira</option>
+                            <option value="Sexta">Sexta-feira</option>
+                            <option value="Sábado">Sábado</option>
+                        </select>
+                        <input type="time" id="horaInicio1" class="form-control" style="margin-top:5px" placeholder="Início">
+                        <input type="time" id="horaFim1" class="form-control" style="margin-top:5px" placeholder="Fim">
+                    </div>
+                    <div class="dia-item">
+                        <label>2º Dia</label>
+                        <select id="dia2" class="form-control">
+                            <option value="">Selecione</option>
+                            <option value="Segunda">Segunda-feira</option>
+                            <option value="Terça">Terça-feira</option>
+                            <option value="Quarta">Quarta-feira</option>
+                            <option value="Quinta">Quinta-feira</option>
+                            <option value="Sexta">Sexta-feira</option>
+                            <option value="Sábado">Sábado</option>
+                        </select>
+                        <input type="time" id="horaInicio2" class="form-control" style="margin-top:5px" placeholder="Início">
+                        <input type="time" id="horaFim2" class="form-control" style="margin-top:5px" placeholder="Fim">
+                    </div>
+                </div>
+                <div class="form-group"><label>Carga Horária Total (horas)</label><input type="number" id="cargaHoraria" class="form-control" placeholder="Ex: 80"></div>
+                <button class="btn btn-info btn-block" id="btnSalvarHorarios"><i class="fas fa-clock"></i> Salvar Horários do Aluno</button>
+                <small style="color:#94a3b8">Selecione um aluno na tabela primeiro</small>
+            </div>
+        </div>
+        
+        <div class="filtro-dia">
+            <i class="fas fa-filter"></i>
+            <strong>Filtrar alunos por dia:</strong>
+            <select id="filtroDiaSemana" class="form-control" style="width:auto; display:inline-block;">
+                <option value="todos">Todos os dias</option>
+                <option value="Segunda">Segunda-feira</option>
+                <option value="Terça">Terça-feira</option>
+                <option value="Quarta">Quarta-feira</option>
+                <option value="Quinta">Quinta-feira</option>
+                <option value="Sexta">Sexta-feira</option>
+                <option value="Sábado">Sábado</option>
+            </select>
+            <input type="text" id="buscaAluno" class="form-control" style="width:200px" placeholder="Buscar por nome...">
+            <button class="btn btn-outline" id="btnLimparFiltros"><i class="fas fa-eraser"></i> Limpar</button>
+        </div>
+        
+        <div class="table-section">
+            <div class="table-header"><h3>Alunos <span class="records-count" id="contadorAlunos">0</span></h3></div>
+            <div class="table-wrapper"><table><thead>几<th>Nome</th><th>Contato</th><th>Curso</th><th>Dias/Horários</th><th>Status</th><th>Apostilas</th><th>Ações</th> </thead><tbody id="tabelaAlunos"></tbody></table></div>
+        </div>
+    </div>
+
+    <!-- TAB FINANCEIRO CORRIGIDO -->
+    <div id="tab-financeiro" class="tab-content">
+        <div id="financeiroLockScreen" class="lock-screen">
+            <i class="fas fa-lock lock-icon-large"></i>
+            <h2>Área Restrita</h2>
+            <p>Digite a senha do módulo financeiro</p>
+            <input type="password" id="senhaFinanceiro" class="form-control" style="max-width:300px; text-align:center">
+            <div id="erroSenhaFinanceiro" style="color:#ff1744; display:none; margin:10px 0;">Senha incorreta!</div>
+            <button class="btn btn-warning" id="btnAcessarFinanceiro"><i class="fas fa-unlock"></i> Acessar</button>
+            <small>Senha: financeiro123</small>
+        </div>
+        <div id="financeiroContent" style="display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+                <h2><i class="fas fa-dollar-sign"></i> Financeiro</h2>
+                <button class="btn btn-outline-danger" id="btnBloquearFinanceiro"><i class="fas fa-lock"></i> Bloquear</button>
+            </div>
+            
+            <!-- Resumo do Dia -->
+            <div class="dashboard-grid">
+                <div class="dashboard-card"><i class="fas fa-wallet"></i><div class="value" id="saldoTotalGeral">R$ 0,00</div><div class="label">Saldo Total Geral</div></div>
+                <div class="dashboard-card"><i class="fas fa-piggy-bank"></i><div class="value" id="saldoPixGeral">R$ 0,00</div><div class="label">Saldo PIX Geral</div></div>
+                <div class="dashboard-card"><i class="fas fa-money-bill-wave"></i><div class="value" id="saldoDinheiroGeral">R$ 0,00</div><div class="label">Saldo Dinheiro Geral</div></div>
+            </div>
+            
+            <div class="dashboard-grid">
+                <div class="dashboard-card"><i class="fas fa-chart-line"></i><div class="value" id="totalEntradas">R$ 0,00</div><div class="label">Total Entradas</div></div>
+                <div class="dashboard-card"><i class="fas fa-chart-line"></i><div class="value" id="totalSaidas">R$ 0,00</div><div class="label">Total Saídas</div></div>
+                <div class="dashboard-card"><i class="fas fa-calendar-day"></i><div class="value" id="movimentacoesHoje">0</div><div class="label">Movimentações Hoje</div></div>
+            </div>
+            
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-header"><i class="fas fa-cash-register"></i><h3>Caixa Inicial do Dia</h3></div>
+                    <div class="form-group"><label>Data</label><input type="date" id="caixaData" class="form-control"></div>
+                    <div class="financeiro-grid">
+                        <div class="caixa-card pix"><h4>💠 PIX</h4><input type="number" id="caixaPixInicial" class="form-control" step="0.01" placeholder="0,00" value="0"></div>
+                        <div class="caixa-card dinheiro"><h4>💵 Dinheiro</h4><input type="number" id="caixaDinheiroInicial" class="form-control" step="0.01" placeholder="0,00" value="0"></div>
+                    </div>
+                    <button class="btn btn-success btn-block" id="btnLancarCaixa"><i class="fas fa-check-circle"></i> Lançar Caixa Inicial</button>
+                </div>
+                <div class="card">
+                    <div class="card-header"><i class="fas fa-exchange-alt"></i><h3>Movimentação do Dia</h3></div>
+                    <div class="form-group"><label>Descrição</label><input type="text" id="movDescricao" class="form-control" placeholder="Ex: Venda apostila"></div>
+                    <div class="form-group"><label>Valor (R$)</label><input type="number" id="movValor" class="form-control" step="0.01" placeholder="0,00"></div>
+                    <div class="form-group"><label>Forma de Pagamento</label><select id="movForma" class="form-control"><option value="pix">💠 PIX</option><option value="dinheiro">💵 Dinheiro</option></select></div>
+                    <div class="button-group">
+                        <button class="btn btn-success" id="btnRegistrarEntrada"><i class="fas fa-plus-circle"></i> Registrar Entrada</button>
+                        <button class="btn btn-danger" id="btnRegistrarSaida"><i class="fas fa-minus-circle"></i> Registrar Saída</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Saldo do Dia Atual -->
+            <div class="card" style="margin-bottom:20px">
+                <div class="card-header"><i class="fas fa-chart-simple"></i><h3>Resumo do Dia</h3></div>
+                <div class="dashboard-grid" style="margin-bottom:0">
+                    <div class="dashboard-card"><i class="fas fa-coins"></i><div class="value" id="saldoDiaPix">R$ 0,00</div><div class="label">Saldo PIX do Dia</div></div>
+                    <div class="dashboard-card"><i class="fas fa-coins"></i><div class="value" id="saldoDiaDinheiro">R$ 0,00</div><div class="label">Saldo Dinheiro do Dia</div></div>
+                    <div class="dashboard-card"><i class="fas fa-calculator"></i><div class="value" id="saldoDiaTotal">R$ 0,00</div><div class="label">Saldo Total do Dia</div></div>
+                </div>
+            </div>
+            
+            <div class="table-section">
+                <div class="table-header"><h3>Todas Movimentações <span class="records-count" id="contadorMovimentacoes">0</span></h3></div>
+                <div class="table-wrapper"><table><thead>几<th>Data</th><th>Hora</th><th>Tipo</th><th>Descrição</th><th>Forma</th><th>Valor</th><th>Ações</th> </thead><tbody id="tabelaMovimentacoes"></tbody></table></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL GERENCIAR ALUNO -->
+<div class="modal-overlay" id="modalGerenciarAluno">
+    <div class="modal">
+        <div class="modal-header"><i class="fas fa-user-graduate" style="color:#2962ff;font-size:48px"></i><h3 id="modalAlunoNome">Aluno</h3></div>
+        <input type="hidden" id="gerenciarAlunoId">
+        
+        <div class="card" style="margin-bottom:20px">
+            <div class="card-header"><i class="fas fa-history"></i><h3>Histórico de Aulas</h3></div>
+            <div style="display:flex;gap:10px;margin-bottom:15px;flex-wrap:wrap">
+                <input type="date" id="novaAulaData" class="form-control" style="flex:1">
+                <input type="text" id="novaAulaConteudo" class="form-control" style="flex:2" placeholder="Conteúdo da aula">
+                <button class="btn btn-primary" id="btnAdicionarAula"><i class="fas fa-plus"></i></button>
+            </div>
+            <div id="listaHistorico" style="max-height:250px;overflow-y:auto"></div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header"><i class="fas fa-book"></i><h3>Apostilas</h3></div>
+            <button class="btn btn-info btn-block" id="btnNovaApostila" style="margin-bottom:10px"><i class="fas fa-plus-circle"></i> Nova Apostila</button>
+            <div id="listaApostilas" style="max-height:250px;overflow-y:auto"></div>
+        </div>
+        
+        <div class="modal-buttons"><button class="btn btn-outline" id="btnFecharGerenciar">Fechar</button></div>
+    </div>
+</div>
+
+<!-- MODAL SENHA -->
+<div class="modal-overlay" id="modalSenha">
+    <div class="modal">
+        <div class="modal-header"><i class="fas fa-lock" style="color:#ff1744;font-size:48px"></i><h3>Exclusão</h3><p>Digite a senha mestra</p></div>
+        <input type="password" id="inputSenha" class="form-control" placeholder="Senha">
+        <div id="erroSenha" style="color:#ff1744;display:none;">Senha incorreta!</div>
+        <div class="modal-buttons"><button class="btn btn-outline" id="btnCancelarModal">Cancelar</button><button class="btn btn-danger" id="btnConfirmarSenha">Confirmar</button></div>
+    </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+<script>
+// ===== FIREBASE =====
+const firebaseConfig = {
+    apiKey: "AIzaSyAJX8pBuWXmIDNlsRRQk1tHWJr7JSXgClE",
+    authDomain: "phdigital-51367.firebaseapp.com",
+    projectId: "phdigital-51367",
+    storageBucket: "phdigital-51367.firebasestorage.app",
+    messagingSenderId: "653105120267",
+    appId: "1:653105120267:web:8020f2328fcf8e0ba4b30e"
+};
+
+let db;
+try {
+    firebase.initializeApp(firebaseConfig);
+    db = firebase.firestore();
+    console.log('✅ Firebase inicializado');
+} catch(e) {
+    console.error('Erro Firebase:', e);
+}
+
+// ===== VARIÁVEIS =====
+let registros = [];
+let alunos = [];
+let caixasIniciais = [];
+let movimentacoes = [];
+let financeiroDesbloqueado = false;
+let alunoEditandoId = null;
+let listaApostilasGlobal = ["Internet 4.0", "Power Point 2019", "Programação Scratch", "Windows 10", "Word 2019", "Excel 365", "Introdução Info", "Corel Draw", "Access 365"];
+
+const SENHA_FINANCEIRO = 'financeiro123';
+const SENHA_MESTRA = 'admin123';
+
+// ===== FUNÇÕES =====
+function toast(msg, tipo) {
+    const t = document.createElement('div');
+    t.className = `toast toast-${tipo}`;
+    t.innerHTML = msg;
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 3000);
+}
+
+function atualizarRelogio() {
+    const agora = new Date();
+    document.getElementById('horaAtual').textContent = agora.toLocaleTimeString('pt-BR');
+    document.getElementById('dataAtual').textContent = agora.toLocaleDateString('pt-BR', {weekday:'long', year:'numeric', month:'long', day:'numeric'});
+}
+
+// ===== FUNÇÕES PONTO =====
+async function registrarPonto() {
+    const nome = document.getElementById('nome').value.trim();
+    const depto = document.getElementById('departamento').value;
+    const periodo = document.getElementById('periodo').value;
+    const tipo = document.getElementById('tipo').value;
+    
+    if(!nome || !depto || !periodo) {
+        toast('Preencha todos os campos!', 'warning');
+        return;
+    }
+    
+    const agora = new Date();
+    try {
+        await db.collection('registros_ponto').add({
+            nome, departamento: depto, periodo, tipo,
+            data: agora.toLocaleDateString('pt-BR'),
+            hora: agora.toLocaleTimeString('pt-BR'),
+            timestamp: agora.getTime()
+        });
+        toast('✅ Ponto registrado!', 'success');
+        document.getElementById('nome').value = '';
+        document.getElementById('departamento').value = '';
+        document.getElementById('periodo').value = '';
+        await carregarPonto();
+    } catch(e) {
+        toast('❌ Erro ao registrar!', 'error');
+    }
+}
+
+async function carregarPonto() {
+    try {
+        const snapshot = await db.collection('registros_ponto').orderBy('timestamp', 'desc').get();
+        registros = [];
+        snapshot.forEach(doc => registros.push({id: doc.id, ...doc.data()}));
+        atualizarTabelaPonto();
+    } catch(e) {
+        console.error('Erro carregar ponto:', e);
+    }
+}
+
+function atualizarTabelaPonto() {
+    const filtroDepto = document.getElementById('filtroDepartamento').value;
+    const filtroPeriodo = document.getElementById('filtroPeriodo').value;
+    
+    let dados = registros;
+    if(filtroDepto !== 'todos') dados = dados.filter(r => r.departamento === filtroDepto);
+    if(filtroPeriodo !== 'todos') dados = dados.filter(r => r.periodo === filtroPeriodo);
+    
+    const tbody = document.getElementById('tabelaRegistros');
+    if(dados.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><i class="fas fa-clipboard-list"></i><p>Nenhum registro</p></div><tr></tr>';
+    } else {
+        tbody.innerHTML = dados.map(r => `
+            <tr>
+                <td><strong>${r.nome}</strong></td>
+                <td>${r.departamento}</td>
+                <td>${r.periodo}</td>
+                <td><span class="badge badge-info">${r.tipo}</span></td>
+                <td>${r.data}</td>
+                <td>${r.hora}</td>
+            </tr>
+        `).join('');
+    }
+    
+    document.getElementById('contadorRegistros').textContent = dados.length;
+    document.getElementById('totalRegistros').textContent = registros.length;
+    document.getElementById('totalFuncionarios').textContent = [...new Set(registros.map(r => r.nome))].length;
+    document.getElementById('totalDepartamentos').textContent = [...new Set(registros.map(r => r.departamento))].length;
+}
+
+// ===== FUNÇÕES ALUNOS =====
+async function cadastrarAluno() {
+    const nome = document.getElementById('alunoNome').value.trim();
+    const cpf = document.getElementById('alunoCpf').value.trim();
+    const telefone = document.getElementById('alunoTelefone').value.trim();
+    const email = document.getElementById('alunoEmail').value.trim();
+    const curso = document.getElementById('alunoCurso').value;
+    const status = document.getElementById('alunoStatus').value;
+    
+    if(!nome || !cpf || !telefone || !curso) {
+        toast('Preencha Nome, CPF, Telefone e Curso!', 'warning');
+        return;
+    }
+    
+    try {
+        await db.collection('alunos').add({
+            nome, cpf, telefone, email, curso, status,
+            dataMatricula: new Date().toLocaleDateString('pt-BR'),
+            timestamp: Date.now(),
+            historicoAulas: [],
+            apostilas: listaApostilasGlobal.map(a => ({nome: a, entregue: false, dataEntrega: null})),
+            dias: [],
+            cargaHoraria: 0
+        });
+        toast('✅ Aluno cadastrado!', 'success');
+        limparFormularioCadastro();
+        await carregarAlunos();
+    } catch(e) {
+        toast('❌ Erro ao cadastrar!', 'error');
+    }
+}
+
+function limparFormularioCadastro() {
+    document.getElementById('alunoNome').value = '';
+    document.getElementById('alunoCpf').value = '';
+    document.getElementById('alunoTelefone').value = '';
+    document.getElementById('alunoEmail').value = '';
+    document.getElementById('alunoCurso').value = '';
+}
+
+async function carregarAlunos() {
+    try {
+        const snapshot = await db.collection('alunos').orderBy('timestamp', 'desc').get();
+        alunos = [];
+        snapshot.forEach(doc => {
+            const data = doc.data();
+            if(!data.historicoAulas) data.historicoAulas = [];
+            if(!data.apostilas) data.apostilas = listaApostilasGlobal.map(a => ({nome: a, entregue: false, dataEntrega: null}));
+            if(!data.dias) data.dias = [];
+            alunos.push({id: doc.id, ...data});
+        });
+        atualizarTabelaAlunos();
+        atualizarAlunosHoje();
+    } catch(e) {
+        console.error('Erro carregar alunos:', e);
+    }
+}
+
+function atualizarAlunosHoje() {
+    const hoje = new Date();
+    const diasSemana = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+    const diaHoje = diasSemana[hoje.getDay()];
+    
+    const alunosHoje = alunos.filter(a => {
+        if(!a.dias || a.dias.length === 0) return false;
+        return a.dias.some(d => d.dia === diaHoje);
+    });
+    
+    document.getElementById('alunosHoje').textContent = alunosHoje.length;
+}
+
+function alunoTemAulaHoje(aluno) {
+    const hoje = new Date();
+    const diasSemana = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+    const diaHoje = diasSemana[hoje.getDay()];
+    
+    if(!aluno.dias || aluno.dias.length === 0) return false;
+    return aluno.dias.some(d => d.dia === diaHoje);
+}
+
+function formatarHorariosAluno(aluno) {
+    if(!aluno.dias || aluno.dias.length === 0) {
+        return '<span class="badge badge-warning">⏰ Não definido</span>';
+    }
+    
+    return aluno.dias.map(d => {
+        return `<div class="badge badge-info" style="margin:2px">📅 ${d.dia} ${d.inicio} às ${d.fim}</div>`;
+    }).join('');
+}
+
+function atualizarTabelaAlunos() {
+    const busca = document.getElementById('buscaAluno').value.toLowerCase();
+    const filtroDia = document.getElementById('filtroDiaSemana').value;
+    
+    let dados = [...alunos];
+    
+    if(busca) dados = dados.filter(a => a.nome.toLowerCase().includes(busca));
+    if(filtroDia !== 'todos') {
+        dados = dados.filter(a => a.dias && a.dias.some(d => d.dia === filtroDia));
+    }
+    
+    const tbody = document.getElementById('tabelaAlunos');
+    if(dados.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7"><div class="empty-state"><i class="fas fa-graduation-cap"></i><p>Nenhum aluno encontrado</p></div></td></tr>';
+    } else {
+        tbody.innerHTML = dados.map(a => {
+            const entregues = (a.apostilas || []).filter(ap => ap.entregue).length;
+            const totalAp = (a.apostilas || []).length;
+            const temAulaHoje = alunoTemAulaHoje(a);
+            
+            return `
+                <tr>
+                    <td>
+                        <strong>${a.nome}</strong><br>
+                        <small>${a.email || ''}</small>
+                        ${temAulaHoje ? '<span class="badge badge-success" style="margin-left:5px">📌 Aula Hoje!</span>' : ''}
+                    </td>
+                    <td>${a.telefone} <br> <small>${a.cpf}</small></td>
+                    <td>${a.curso}</td>
+                    <td>${formatarHorariosAluno(a)}</td>
+                    <td><span class="badge ${a.status === 'Ativo' ? 'badge-success' : 'badge-warning'}">${a.status}</span></td>
+                    <td><span class="badge ${entregues === totalAp ? 'badge-success' : 'badge-warning'}">📚 ${entregues}/${totalAp}</span></td>
+                    <td>
+                        <button class="btn btn-info btn-pequeno" onclick="gerenciarAluno('${a.id}')" title="Gerenciar"><i class="fas fa-chart-line"></i></button>
+                        <button class="btn btn-warning btn-pequeno" onclick="editarHorarios('${a.id}')" title="Editar Horários"><i class="fas fa-calendar-week"></i></button>
+                        <button class="btn btn-danger btn-pequeno" onclick="excluirAluno('${a.id}')" title="Excluir"><i class="fas fa-trash"></i></button>
+                    </td>
+                </tr>
+            `;
+        }).join('');
+    }
+    
+    document.getElementById('contadorAlunos').textContent = dados.length;
+    document.getElementById('totalAlunos').textContent = alunos.length;
+    document.getElementById('alunosAtivos').textContent = alunos.filter(a => a.status === 'Ativo').length;
+    document.getElementById('alunosCursos').textContent = [...new Set(alunos.map(a => a.curso))].length;
+}
+
+function editarHorarios(id) {
+    const aluno = alunos.find(a => a.id === id);
+    if(!aluno) return;
+    
+    alunoEditandoId = id;
+    
+    document.getElementById('dia1').value = '';
+    document.getElementById('dia2').value = '';
+    document.getElementById('horaInicio1').value = '';
+    document.getElementById('horaFim1').value = '';
+    document.getElementById('horaInicio2').value = '';
+    document.getElementById('horaFim2').value = '';
+    document.getElementById('cargaHoraria').value = aluno.cargaHoraria || '';
+    
+    if(aluno.dias && aluno.dias.length > 0) {
+        if(aluno.dias[0]) {
+            document.getElementById('dia1').value = aluno.dias[0].dia;
+            document.getElementById('horaInicio1').value = aluno.dias[0].inicio;
+            document.getElementById('horaFim1').value = aluno.dias[0].fim;
+        }
+        if(aluno.dias[1]) {
+            document.getElementById('dia2').value = aluno.dias[1].dia;
+            document.getElementById('horaInicio2').value = aluno.dias[1].inicio;
+            document.getElementById('horaFim2').value = aluno.dias[1].fim;
+        }
+    }
+    
+    toast(`Editando horários de: ${aluno.nome}`, 'info');
+}
+
+async function salvarHorarios() {
+    if(!alunoEditandoId) {
+        toast('Selecione um aluno na tabela primeiro!', 'warning');
+        return;
+    }
+    
+    const dia1 = document.getElementById('dia1').value;
+    const inicio1 = document.getElementById('horaInicio1').value;
+    const fim1 = document.getElementById('horaFim1').value;
+    const dia2 = document.getElementById('dia2').value;
+    const inicio2 = document.getElementById('horaInicio2').value;
+    const fim2 = document.getElementById('horaFim2').value;
+    const cargaHoraria = parseInt(document.getElementById('cargaHoraria').value) || 0;
+    
+    const dias = [];
+    
+    if(dia1 && inicio1 && fim1) {
+        dias.push({ dia: dia1, inicio: inicio1, fim: fim1 });
+    }
+    
+    if(dia2 && inicio2 && fim2 && dia2 !== dia1) {
+        dias.push({ dia: dia2, inicio: inicio2, fim: fim2 });
+    }
+    
+    if(dias.length === 0) {
+        toast('Selecione pelo menos um dia com horário completo!', 'warning');
+        return;
+    }
+    
+    try {
+        await db.collection('alunos').doc(alunoEditandoId).update({
+            dias: dias,
+            cargaHoraria: cargaHoraria
+        });
+        toast('✅ Horários salvos!', 'success');
+        await carregarAlunos();
+        alunoEditandoId = null;
+    } catch(e) {
+        toast('❌ Erro ao salvar!', 'error');
+    }
+}
+
+async function excluirAluno(id) {
+    if(!confirm('Excluir este aluno permanentemente?')) return;
+    try {
+        await db.collection('alunos').doc(id).delete();
+        toast('Aluno excluído!', 'success');
+        await carregarAlunos();
+    } catch(e) {
+        toast('❌ Erro ao excluir!', 'error');
+    }
+}
+
+function limparFiltros() {
+    document.getElementById('buscaAluno').value = '';
+    document.getElementById('filtroDiaSemana').value = 'todos';
+    atualizarTabelaAlunos();
+}
+
+// ===== GERENCIAR ALUNO =====
+function gerenciarAluno(id) {
+    const aluno = alunos.find(a => a.id === id);
+    if(!aluno) return;
+    
+    document.getElementById('gerenciarAlunoId').value = id;
+    document.getElementById('modalAlunoNome').innerHTML = `<i class="fas fa-user-graduate"></i> ${aluno.nome}`;
+    
+    const histDiv = document.getElementById('listaHistorico');
+    if(!aluno.historicoAulas || aluno.historicoAulas.length === 0) {
+        histDiv.innerHTML = '<div class="empty-state"><i class="fas fa-calendar-times"></i><p>Nenhuma aula registrada</p></div>';
+    } else {
+        histDiv.innerHTML = [...aluno.historicoAulas].sort((a,b) => b.timestamp - a.timestamp).map(aula => `
+            <div class="historico-item">
+                <div>📅 ${aula.data}</div>
+                <div>📖 ${aula.conteudo}</div>
+                <div>🕐 ${aula.hora || ''}</div>
+                <button class="btn btn-danger btn-pequeno" onclick="excluirAula('${id}','${aula.id}')"><i class="fas fa-trash"></i></button>
+            </div>
+        `).join('');
+    }
+    
+    const apDiv = document.getElementById('listaApostilas');
+    apDiv.innerHTML = (aluno.apostilas || []).map((ap, idx) => `
+        <div class="apostila-item">
+            <div>
+                <input type="checkbox" class="apostila-checkbox" data-id="${id}" data-idx="${idx}" ${ap.entregue ? 'checked' : ''}>
+                <strong>${ap.nome}</strong>
+                ${ap.dataEntrega ? `<br><small>Entregue em: ${ap.dataEntrega}</small>` : ''}
+            </div>
+            <span class="badge ${ap.entregue ? 'badge-success' : 'badge-warning'}">${ap.entregue ? '✅ Entregue' : '⏳ Pendente'}</span>
+        </div>
+    `).join('');
+    
+    document.querySelectorAll('.apostila-checkbox').forEach(cb => {
+        cb.onchange = async function() {
+            const alunoId = this.dataset.id;
+            const idx = parseInt(this.dataset.idx);
+            const al = alunos.find(a => a.id === alunoId);
+            if(al) {
+                al.apostilas[idx].entregue = this.checked;
+                al.apostilas[idx].dataEntrega = this.checked ? new Date().toLocaleDateString('pt-BR') : null;
+                await db.collection('alunos').doc(alunoId).update({ apostilas: al.apostilas });
+                gerenciarAluno(alunoId);
+                atualizarTabelaAlunos();
+            }
+        };
+    });
+    
+    document.getElementById('modalGerenciarAluno').classList.add('active');
+}
+
+async function adicionarAula() {
+    const id = document.getElementById('gerenciarAlunoId').value;
+    const data = document.getElementById('novaAulaData').value;
+    const conteudo = document.getElementById('novaAulaConteudo').value.trim();
+    
+    if(!data || !conteudo) {
+        toast('Preencha data e conteúdo!', 'warning');
+        return;
+    }
+    
+    const aluno = alunos.find(a => a.id === id);
+    if(!aluno) return;
+    
+    const novaAula = {
+        id: Date.now().toString(),
+        data: new Date(data).toLocaleDateString('pt-BR'),
+        dataOriginal: data,
+        conteudo: conteudo,
+        hora: new Date().toLocaleTimeString('pt-BR'),
+        timestamp: Date.now()
+    };
+    
+    aluno.historicoAulas.push(novaAula);
+    
+    try {
+        await db.collection('alunos').doc(id).update({ historicoAulas: aluno.historicoAulas });
+        toast('✅ Aula adicionada!', 'success');
+        gerenciarAluno(id);
+        document.getElementById('novaAulaData').value = '';
+        document.getElementById('novaAulaConteudo').value = '';
+    } catch(e) {
+        toast('❌ Erro ao adicionar aula!', 'error');
+    }
+}
+
+async function excluirAula(alunoId, aulaId) {
+    if(!confirm('Excluir esta aula?')) return;
+    
+    const aluno = alunos.find(a => a.id === alunoId);
+    if(!aluno) return;
+    
+    aluno.historicoAulas = aluno.historicoAulas.filter(a => a.id !== aulaId);
+    
+    try {
+        await db.collection('alunos').doc(alunoId).update({ historicoAulas: aluno.historicoAulas });
+        toast('Aula excluída!', 'success');
+        gerenciarAluno(alunoId);
+    } catch(e) {
+        toast('❌ Erro ao excluir!', 'error');
+    }
+}
+
+async function novaApostila() {
+    const nome = prompt('Nome da nova apostila:');
+    if(!nome || !nome.trim()) return;
+    if(listaApostilasGlobal.includes(nome.trim())) {
+        toast('Esta apostila já existe!', 'warning');
+        return;
+    }
+    
+    listaApostilasGlobal.push(nome.trim());
+    
+    for(const aluno of alunos) {
+        aluno.apostilas.push({ nome: nome.trim(), entregue: false, dataEntrega: null });
+        await db.collection('alunos').doc(aluno.id).update({ apostilas: aluno.apostilas });
+    }
+    
+    const id = document.getElementById('gerenciarAlunoId').value;
+    if(id) gerenciarAluno(id);
+    atualizarTabelaAlunos();
+    toast('✅ Nova apostila adicionada!', 'success');
+}
+
+// ===== FUNÇÕES FINANCEIRO CORRIGIDAS =====
+async function carregarFinanceiro() {
+    try {
+        const caixasSnap = await db.collection('financeiro_caixas').get();
+        caixasIniciais = [];
+        caixasSnap.forEach(doc => caixasIniciais.push({id: doc.id, ...doc.data()}));
+        
+        const movSnap = await db.collection('financeiro_movimentacoes').orderBy('timestamp', 'desc').get();
+        movimentacoes = [];
+        movSnap.forEach(doc => movimentacoes.push({id: doc.id, ...doc.data()}));
+        
+        console.log('📊 Caixas carregados:', caixasIniciais.length);
+        console.log('💰 Movimentações carregadas:', movimentacoes.length);
+        
+        atualizarTodosSaldos();
+        atualizarTabelaMovimentacoes();
+    } catch(e) {
+        console.error('Erro carregar financeiro:', e);
+    }
+}
+
+function calcularSaldosGerais() {
+    let saldoPix = 0;
+    let saldoDinheiro = 0;
+    let totalEntradas = 0;
+    let totalSaidas = 0;
+    
+    // Somar todos os caixas iniciais
+    for(const caixa of caixasIniciais) {
+        saldoPix += Number(caixa.pix) || 0;
+        saldoDinheiro += Number(caixa.dinheiro) || 0;
+    }
+    
+    // Aplicar todas as movimentações
+    for(const mov of movimentacoes) {
+        const valor = Number(mov.valor) || 0;
+        if(mov.tipo === 'entrada') {
+            totalEntradas += valor;
+            if(mov.forma === 'pix') {
+                saldoPix += valor;
+            } else {
+                saldoDinheiro += valor;
+            }
+        } else if(mov.tipo === 'saida') {
+            totalSaidas += valor;
+            if(mov.forma === 'pix') {
+                saldoPix -= valor;
+            } else {
+                saldoDinheiro -= valor;
+            }
+        }
+    }
+    
+    return { saldoPix, saldoDinheiro, totalEntradas, totalSaidas, totalGeral: saldoPix + saldoDinheiro };
+}
+
+function calcularSaldoDoDia(data) {
+    // Encontrar caixa inicial do dia
+    const caixa = caixasIniciais.find(c => c.data === data);
+    let saldoPix = caixa ? Number(caixa.pix) || 0 : 0;
+    let saldoDinheiro = caixa ? Number(caixa.dinheiro) || 0 : 0;
+    
+    // Aplicar movimentações do dia
+    const movsDoDia = movimentacoes.filter(m => m.data === data);
+    for(const mov of movsDoDia) {
+        const valor = Number(mov.valor) || 0;
+        if(mov.tipo === 'entrada') {
+            if(mov.forma === 'pix') saldoPix += valor;
+            else saldoDinheiro += valor;
+        } else {
+            if(mov.forma === 'pix') saldoPix -= valor;
+            else saldoDinheiro -= valor;
+        }
+    }
+    
+    return { saldoPix, saldoDinheiro, total: saldoPix + saldoDinheiro };
+}
+
+function atualizarTodosSaldos() {
+    if(!financeiroDesbloqueado) return;
+    
+    // Saldos gerais
+    const gerais = calcularSaldosGerais();
+    document.getElementById('saldoTotalGeral').textContent = `R$ ${gerais.totalGeral.toFixed(2)}`;
+    document.getElementById('saldoPixGeral').textContent = `R$ ${gerais.saldoPix.toFixed(2)}`;
+    document.getElementById('saldoDinheiroGeral').textContent = `R$ ${gerais.saldoDinheiro.toFixed(2)}`;
+    document.getElementById('totalEntradas').textContent = `R$ ${gerais.totalEntradas.toFixed(2)}`;
+    document.getElementById('totalSaidas').textContent = `R$ ${gerais.totalSaidas.toFixed(2)}`;
+    
+    // Saldo do dia atual
+    const hoje = new Date().toLocaleDateString('pt-BR');
+    const saldoDia = calcularSaldoDoDia(hoje);
+    document.getElementById('saldoDiaPix').textContent = `R$ ${saldoDia.saldoPix.toFixed(2)}`;
+    document.getElementById('saldoDiaDinheiro').textContent = `R$ ${saldoDia.saldoDinheiro.toFixed(2)}`;
+    document.getElementById('saldoDiaTotal').textContent = `R$ ${saldoDia.total.toFixed(2)}`;
+    
+    // Movimentações de hoje
+    const movsHoje = movimentacoes.filter(m => m.data === hoje);
+    document.getElementById('movimentacoesHoje').textContent = movsHoje.length;
+}
+
+function atualizarTabelaMovimentacoes() {
+    if(!financeiroDesbloqueado) return;
+    
+    const tbody = document.getElementById('tabelaMovimentacoes');
+    if(movimentacoes.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7"><div class="empty-state"><i class="fas fa-receipt"></i><p>Nenhuma movimentação registrada</p></div></td></tr>';
+    } else {
+        tbody.innerHTML = movimentacoes.map(m => {
+            const valor = Number(m.valor) || 0;
+            const tipoClass = m.tipo === 'entrada' ? 'badge-success' : 'badge-danger';
+            const tipoIcon = m.tipo === 'entrada' ? '💰' : '📤';
+            const formaIcon = m.forma === 'pix' ? '💠' : '💵';
+            return `
+                <tr>
+                    <td>${m.data || '-'}</td>
+                    <td>${m.hora || '-'}</td>
+                    <td><span class="badge ${tipoClass}">${tipoIcon} ${m.tipo === 'entrada' ? 'Entrada' : 'Saída'}</span></td>
+                    <td>${m.descricao || '-'}</td>
+                    <td>${formaIcon} ${m.forma === 'pix' ? 'PIX' : 'Dinheiro'}</td>
+                    <td style="color:${m.tipo === 'entrada' ? '#00c853' : '#ff1744'}; font-weight:bold;">R$ ${valor.toFixed(2)}</td>
+                    <td><button class="btn btn-danger btn-pequeno" onclick="excluirMov('${m.id}')"><i class="fas fa-trash"></i></button></td>
+                </tr>
+            `;
+        }).join('');
+    }
+    
+    document.getElementById('contadorMovimentacoes').textContent = movimentacoes.length;
+}
+
+async function lancarCaixa() {
+    if(!financeiroDesbloqueado) return;
+    
+    const dataInput = document.getElementById('caixaData').value;
+    if(!dataInput) {
+        toast('Selecione a data!', 'warning');
+        return;
+    }
+    
+    const dataObj = new Date(dataInput);
+    const dataFormatada = dataObj.toLocaleDateString('pt-BR');
+    const pix = parseFloat(document.getElementById('caixaPixInicial').value) || 0;
+    const dinheiro = parseFloat(document.getElementById('caixaDinheiroInicial').value) || 0;
+    
+    try {
+        const existente = caixasIniciais.find(c => c.data === dataFormatada);
+        if(existente) {
+            await db.collection('financeiro_caixas').doc(existente.id).update({ 
+                pix: pix, 
+                dinheiro: dinheiro, 
+                timestamp: Date.now() 
+            });
+            toast('✅ Caixa inicial atualizado!', 'success');
+        } else {
+            await db.collection('financeiro_caixas').add({ 
+                data: dataFormatada, 
+                pix: pix, 
+                dinheiro: dinheiro, 
+                timestamp: Date.now() 
+            });
+            toast('✅ Caixa inicial lançado!', 'success');
+        }
+        
+        await carregarFinanceiro();
+        
+        document.getElementById('caixaPixInicial').value = '0';
+        document.getElementById('caixaDinheiroInicial').value = '0';
+    } catch(e) {
+        console.error('Erro:', e);
+        toast('❌ Erro ao lançar caixa!', 'error');
+    }
+}
+
+async function registrarMov(tipo) {
+    if(!financeiroDesbloqueado) return;
+    
+    const descricao = document.getElementById('movDescricao').value.trim();
+    const valor = parseFloat(document.getElementById('movValor').value);
+    const forma = document.getElementById('movForma').value;
+    
+    if(!descricao) {
+        toast('Preencha a descrição!', 'warning');
+        return;
+    }
+    
+    if(isNaN(valor) || valor <= 0) {
+        toast('Preencha um valor válido!', 'warning');
+        return;
+    }
+    
+    const agora = new Date();
+    const dataAtual = agora.toLocaleDateString('pt-BR');
+    const horaAtual = agora.toLocaleTimeString('pt-BR');
+    
+    try {
+        await db.collection('financeiro_movimentacoes').add({
+            tipo: tipo,
+            descricao: descricao,
+            valor: valor,
+            forma: forma,
+            data: dataAtual,
+            hora: horaAtual,
+            timestamp: agora.getTime()
+        });
+        
+        toast(`✅ ${tipo === 'entrada' ? 'Entrada' : 'Saída'} registrada!`, 'success');
+        
+        document.getElementById('movDescricao').value = '';
+        document.getElementById('movValor').value = '';
+        
+        await carregarFinanceiro();
+    } catch(e) {
+        console.error('Erro:', e);
+        toast('❌ Erro ao registrar movimentação!', 'error');
+    }
+}
+
+async function excluirMov(id) {
+    if(!confirm('Excluir esta movimentação permanentemente?')) return;
+    
+    try {
+        await db.collection('financeiro_movimentacoes').doc(id).delete();
+        toast('✅ Movimentação excluída!', 'success');
+        await carregarFinanceiro();
+    } catch(e) {
+        console.error('Erro:', e);
+        toast('❌ Erro ao excluir!', 'error');
+    }
+}
+
+function verificarSenhaFinanceiro() {
+    const senha = document.getElementById('senhaFinanceiro').value;
+    if(senha === SENHA_FINANCEIRO) {
+        financeiroDesbloqueado = true;
+        document.getElementById('financeiroLockScreen').style.display = 'none';
+        document.getElementById('financeiroContent').style.display = 'block';
+        carregarFinanceiro();
+        toast('🔓 Financeiro desbloqueado!', 'success');
+    } else {
+        document.getElementById('erroSenhaFinanceiro').style.display = 'block';
+        setTimeout(() => {
+            document.getElementById('erroSenhaFinanceiro').style.display = 'none';
+        }, 2000);
+        toast('❌ Senha incorreta!', 'error');
+    }
+}
+
+function bloquearFinanceiro() {
+    financeiroDesbloqueado = false;
+    document.getElementById('financeiroLockScreen').style.display = 'flex';
+    document.getElementById('financeiroContent').style.display = 'none';
+    toast('🔒 Financeiro bloqueado!', 'info');
+}
+
+// ===== EXCLUSÃO GERAL =====
+function abrirModalSenha() {
+    document.getElementById('modalSenha').classList.add('active');
+    document.getElementById('inputSenha').value = '';
+    document.getElementById('erroSenha').style.display = 'none';
+}
+
+function confirmarExclusao() {
+    const senha = document.getElementById('inputSenha').value;
+    if(senha === SENHA_MESTRA) {
+        document.getElementById('modalSenha').classList.remove('active');
+        toast('✅ Autorizado!', 'success');
+    } else {
+        document.getElementById('erroSenha').style.display = 'block';
+    }
+}
+
+// ===== INICIALIZAÇÃO =====
+async function init() {
+    atualizarRelogio();
+    setInterval(atualizarRelogio, 1000);
+    
+    document.getElementById('caixaData').value = new Date().toISOString().split('T')[0];
+    
+    document.getElementById('btnRegistrar').onclick = registrarPonto;
+    document.getElementById('btnCadastrarAluno').onclick = cadastrarAluno;
+    document.getElementById('btnSalvarHorarios').onclick = salvarHorarios;
+    document.getElementById('btnLimparFiltros').onclick = limparFiltros;
+    document.getElementById('btnAcessarFinanceiro').onclick = verificarSenhaFinanceiro;
+    document.getElementById('btnBloquearFinanceiro').onclick = bloquearFinanceiro;
+    document.getElementById('btnLancarCaixa').onclick = lancarCaixa;
+    document.getElementById('btnRegistrarEntrada').onclick = () => registrarMov('entrada');
+    document.getElementById('btnRegistrarSaida').onclick = () => registrarMov('saida');
+    document.getElementById('btnLimparGeral').onclick = abrirModalSenha;
+    document.getElementById('btnCancelarModal').onclick = () => document.getElementById('modalSenha').classList.remove('active');
+    document.getElementById('btnConfirmarSenha').onclick = confirmarExclusao;
+    document.getElementById('btnAdicionarAula').onclick = adicionarAula;
+    document.getElementById('btnNovaApostila').onclick = novaApostila;
+    document.getElementById('btnFecharGerenciar').onclick = () => document.getElementById('modalGerenciarAluno').classList.remove('active');
+    
+    document.getElementById('filtroDepartamento').onchange = atualizarTabelaPonto;
+    document.getElementById('filtroPeriodo').onchange = atualizarTabelaPonto;
+    document.getElementById('buscaAluno').oninput = atualizarTabelaAlunos;
+    document.getElementById('filtroDiaSemana').onchange = atualizarTabelaAlunos;
+    document.getElementById('senhaFinanceiro').onkeypress = (e) => { if(e.key === 'Enter') verificarSenhaFinanceiro(); };
+    
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.onclick = () => {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active');
+        };
+    });
+    
+    document.querySelectorAll('.modal-overlay').forEach(m => {
+        m.onclick = (e) => { if(e.target === m) m.classList.remove('active'); };
+    });
+    
+    await carregarPonto();
+    await carregarAlunos();
+    await carregarFinanceiro();
+    
+    console.log('✅ Sistema inicializado!');
+}
+
+window.gerenciarAluno = gerenciarAluno;
+window.editarHorarios = editarHorarios;
+window.excluirAluno = excluirAluno;
+window.excluirAula = excluirAula;
+window.excluirMov = excluirMov;
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
